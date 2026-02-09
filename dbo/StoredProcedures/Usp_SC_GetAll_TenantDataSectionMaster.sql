@@ -1,0 +1,23 @@
+
+CREATE PROCEDURE [Usp_SC_GetAll_TenantDataSectionMaster]
+-- =============================================
+-- Author:		Suchit Khunt
+-- Create date: 26-07-2021
+-- EXEC Usp_SC_GetAll_TenantDataSectionMaster
+-- =============================================
+AS
+BEGIN
+SET NOCOUNT ON;
+	BEGIN TRY
+		SELECT [TenantDataSectionMasterId]
+		  ,[Name]
+		FROM [dbo].[TenantDataSectionMaster] WITH(NOLOCK)
+	END TRY
+	BEGIN CATCH 
+	    EXEC uspErrorHandling;
+	END CATCH;
+SET NOCOUNT OFF;
+END
+
+GO
+

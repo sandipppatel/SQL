@@ -1,0 +1,41 @@
+CREATE TABLE [dbo].[FieldGlassJobPostingsOne] (
+    [JobTxnID]                      INT            IDENTITY (1, 1) NOT NULL,
+    [JobPostingID]                  VARCHAR (255)  NOT NULL,
+    [JobPostingTitle]               VARCHAR (255)  NULL,
+    [JobPostingCreateDate]          DATETIME       NULL,
+    [Currency]                      VARCHAR (50)   NULL,
+    [Mandatory]                     VARCHAR (500)  NULL,
+    [MustHave]                      VARCHAR (500)  NULL,
+    [NiceToHave]                    VARCHAR (500)  NULL,
+    [Qualification]                 VARCHAR (500)  NULL,
+    [CostCenterCode]                VARCHAR (50)   NULL,
+    [Buyer]                         VARCHAR (255)  NULL,
+    [BuyerCode]                     VARCHAR (50)   NULL,
+    [HoursPerWeek]                  DECIMAL (9, 2) NULL,
+    [PositionsRequested]            INT            NULL,
+    [MaximumSubmissionsPerSupplier] INT            NULL,
+    [Address1]                      VARCHAR (255)  NULL,
+    [Address2]                      VARCHAR (255)  NULL,
+    [City]                          VARCHAR (100)  NULL,
+    [Country]                       VARCHAR (100)  NULL,
+    [State]                         VARCHAR (100)  NULL,
+    [ZIPCode]                       VARCHAR (20)   NULL,
+    [JobType]                       VARCHAR (100)  NULL,
+    [JobPostingCoordinatorEmail]    VARCHAR (255)  NULL,
+    [JobPostingStartDate]           DATETIME       NULL,
+    [JobPostingEndDate]             DATETIME       NULL,
+    [FirstJobPostingClosedDate]     DATETIME       NULL,
+    [Description]                   NVARCHAR (MAX) NULL,
+    [JobCode]                       VARCHAR (100)  NULL,
+    [BusinessUnit]                  VARCHAR (100)  NULL,
+    [JobPostingStatus]              VARCHAR (100)  NULL,
+    [JobPostingOwner]               VARCHAR (255)  NULL,
+    [EditedOn]                      DATETIME       NULL,
+    [Rejected]                      VARCHAR (50)   NULL,
+    [CreatedDate]                   DATETIME       NULL,
+    [ModifiedDate]                  DATETIME       NULL
+);
+
+
+GO
+

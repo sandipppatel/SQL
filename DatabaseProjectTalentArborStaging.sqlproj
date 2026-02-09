@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build">
+  <Sdk Name="Microsoft.Build.Sql" Version="1.0.0" />
+  <PropertyGroup>
+    <Name>DatabaseProjectTalentArborStaging</Name>
+    <ProjectGuid>{0EF87046-2F56-48BF-AE8D-0A33D81023A3}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
+    <ModelCollation>1033, CI</ModelCollation>
+    <SuppressWarnings>
+    SQL71501;
+    SQL71562;
+    SQL72014;
+    SQL71558;
+    SQL71561
+  </SuppressWarnings>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include=".vscode\tasks.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Remove="Security\**" />
+    <Build Remove="dbo\StoredProcedures\Beta_Get_Requirement_AI_Process_Status.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_Usp_AdminClub_EmailSent.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_Usp_AdminClub_Header.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_Usp_AdminClub_Requirement.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_AdminHeader_1.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_AdminHeader_EmailSent.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_AdminHeader_new.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_AdminHeader.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_Usp_AI_GetAll_Candidate_Maps.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_Usp_AI_GetAll_Candidate_SkillList.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_Usp_AI_GetAll_CandidateByLocation_Maps.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_CandidateEmailInbox_Communication.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_CandidateEmailOutbox_Communication.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_CandidateMatches_Assessment_ByAssesedRAG.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_CandidateMatches_Assessment_ByAssesedUser.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_CandidateMatches_Assessment_ByAssesedUser1.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_CandidateMatches_Count.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_CandidateMatches_Submission.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_Usp_Career_Email_JobAlert_NotificationToCandidate.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_Career_IU_ExitInterviewCalendar.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_Club_AdminHeader_EmailSent.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_Club_AdminHeader_NewRequirement.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_Club_AdminHeader_InterviewBasedOnResult.sql" />
+    <Build Remove="dbo\StoredProcedures\Beta_usp_Club_AdminHeader_Prospective.sql" />
+    <Build Remove="dbo\StoredProcedures\beta_usp_ConvertQuery2HTMLTable.sql" />
+    <Build Remove="dbo\Tables\UserEmailSyncTxn.sql" />
+    <Build Remove="DatabaseTriggers\DDLTrigger.sql" />
+    <Build Remove="dbo\Views\MetaColumn.sql" />
+    <Build Remove="dbo\Views\MetaForeignKeyConstraint.sql" />
+    <Build Remove="dbo\Views\MetaTable.sql" />
+    <Build Remove="dbo\Views\Beta_Vw_Candidate_All_EmailCount.sql" />
+    <Build Remove="dbo\Views\Beta_Vw_Candidate_RCare_EmailCount.sql" />
+    <Build Remove="dbo\Views\Beta_Vw_Candidate_WithoutRCare_EmailCount.sql" />
+    <Build Remove="dbo\Views\VW_CandidateProfileUpdateAfterCampaign.sql" />
+    <Build Remove="dbo\Functions\AESDecrypt.sql" />
+    <Build Remove="dbo\Functions\AESEncrypt.sql" />
+    <Build Remove="dbo\Functions\CalcWorkHours.sql" />
+    <Build Remove="dbo\Functions\fk_columns.sql" />
+    <Build Remove="dbo\Functions\GetMasterValue.sql" />
+    <Build Remove="dbo\Functions\HighLightSearch.sql" />
+    <Build Remove="dbo\Functions\index_name.sql" />
+    <Build Remove="dbo\Functions\RegExpMatches.sql" />
+    <Build Remove="dbo\Functions\Udf_GetAssessedCandidatesCountByID.sql" />
+    <Build Remove="dbo\Functions\Udf_GetWeeklyDatesByClient.sql" />
+    <Build Remove="dbo\Functions\UDF_GetWeeknoByClientDate.sql" />
+    <Build Remove="dbo\Functions\UDF_GetYearByClientDate.sql" />
+    <Build Remove="dbo\Functions\UrlEncode.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Remove="Assemblies\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Remove="HangFire\**" />
+  </ItemGroup>
+  <Target Name="BeforeBuild">
+    <Delete Files="$(BaseIntermediateOutputPath)\project.assets.json" />
+  </Target>
+</Project>

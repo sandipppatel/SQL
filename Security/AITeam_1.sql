@@ -1,0 +1,5 @@
+CREATE USER [AITeam] FOR LOGIN [AITeam];
+
+
+GO
+

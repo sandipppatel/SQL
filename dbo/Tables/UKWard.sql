@@ -1,0 +1,11 @@
+CREATE TABLE [dbo].[UKWard] (
+    [WD21CD]   NVARCHAR (150)   NULL,
+    [WardName] NVARCHAR (150)   NULL,
+    [UKWardID] INT              IDENTITY (1, 1) NOT NULL,
+    [LinkID]   UNIQUEIDENTIFIER NULL,
+    PRIMARY KEY CLUSTERED ([UKWardID] ASC) WITH (FILLFACTOR = 90)
+);
+
+
+GO
+

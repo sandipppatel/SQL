@@ -1,0 +1,40 @@
+CREATE TABLE [dbo].[CommunityEventMaster] (
+    [CommunityEventID]                         INT              IDENTITY (1, 1) NOT NULL,
+    [EventTitle]                               VARCHAR (50)     NULL,
+    [EventStartTime]                           DATETIME         NOT NULL,
+    [EventEndTime]                             DATETIME         NULL,
+    [Location]                                 VARCHAR (250)    NULL,
+    [Details]                                  NVARCHAR (MAX)   NULL,
+    [IsApproved]                               BIT              CONSTRAINT [DF_CommunityEventMaster_IsApproved] DEFAULT (NULL) NULL,
+    [CreatedBy]                                INT              CONSTRAINT [DF_CommunityEventMaster_CreatedBy] DEFAULT ((0)) NOT NULL,
+    [CreatedDate]                              DATETIME         CONSTRAINT [DF_CommunityEventMaster_CreatedDate] DEFAULT (getdate()) NOT NULL,
+    [ModifiedBy]                               INT              NULL,
+    [ModifiedDate]                             DATETIME         NULL,
+    [Longitude]                                VARCHAR (20)     NULL,
+    [Latitude]                                 VARCHAR (20)     NULL,
+    [Description]                              VARCHAR (1000)   NULL,
+    [IsActive]                                 BIT              CONSTRAINT [DF_CommunityEventMaster_IsActive] DEFAULT ((1)) NOT NULL,
+    [IsJobFair]                                BIT              NULL,
+    [OpeningSummary]                           NVARCHAR (MAX)   NULL,
+    [ClosingSummary]                           NVARCHAR (MAX)   NULL,
+    [MeetAndGreetTime]                         INT              NULL,
+    [BreakTime]                                INT              NULL,
+    [CommunityClientID]                        INT              NULL,
+    [Status]                                   VARCHAR (1000)   NULL,
+    [IsInsightsandUnderstandingScheduledDates] BIT              NULL,
+    [EventTypeMasterId]                        INT              NULL,
+    [LinkID]                                   UNIQUEIDENTIFIER NULL,
+    [CommunityGroupID]                         INT              NULL,
+    [TimeZoneID]                               INT              NULL,
+    [Duration]                                 INT              NULL,
+    [LinkUrl]                                  VARCHAR (500)    NULL,
+    [ActionTakenBy]                            INT              NULL,
+    [ActionTakenDate]                          DATETIME         CONSTRAINT [DF__Community__Actio__10A1618B] DEFAULT (getdate()) NULL,
+    CONSTRAINT [PK_CommunityEventMaster] PRIMARY KEY CLUSTERED ([CommunityEventID] ASC) WITH (FILLFACTOR = 90, PAD_INDEX = ON),
+    CONSTRAINT [FK_CommunityEventMaster_CreatedBy] FOREIGN KEY ([CreatedBy]) REFERENCES [dbo].[CommunityMemberMaster] ([CommunityMemberID]),
+    CONSTRAINT [FK_CommunityEventMaster_ModifiedBy] FOREIGN KEY ([ModifiedBy]) REFERENCES [dbo].[CommunityMemberMaster] ([CommunityMemberID])
+);
+
+
+GO
+

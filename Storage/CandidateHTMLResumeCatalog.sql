@@ -1,0 +1,7 @@
+CREATE FULLTEXT CATALOG [CandidateHTMLResumeCatalog]
+    WITH ACCENT_SENSITIVITY = ON
+    AUTHORIZATION [dbo];
+
+
+GO
+

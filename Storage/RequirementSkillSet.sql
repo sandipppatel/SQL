@@ -1,0 +1,7 @@
+CREATE FULLTEXT CATALOG [RequirementSkillSet]
+    WITH ACCENT_SENSITIVITY = ON
+    AUTHORIZATION [dbo];
+
+
+GO
+

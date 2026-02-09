@@ -1,0 +1,11 @@
+CREATE TABLE [dbo].[AppStaticURLS] (
+    [StaticURLID] INT              IDENTITY (1, 1) NOT NULL,
+    [URLName]     VARCHAR (255)    NULL,
+    [StaticURL]   VARCHAR (255)    NULL,
+    [LinkID]      UNIQUEIDENTIFIER NULL,
+    CONSTRAINT [PK__AppStati__C15B424915BDBD60] PRIMARY KEY CLUSTERED ([StaticURLID] ASC) WITH (FILLFACTOR = 90)
+);
+
+
+GO
+

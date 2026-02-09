@@ -1,0 +1,77 @@
+
+CREATE PROCEDURE [Beta_Usp_Career_IU_SubmissionResume]
+	/*
+Author		: Apeksha Patel
+Created On	: 14-March-2019
+Description	: [Beta_Usp_Career_IU_SubmissionResume]
+Parameters	:
+			EXEC  [dbo].[Beta_Usp_Career_IU_SubmissionResume]
+*/
+	@ResumeID int = 0
+	,@CandidateID INT = 0
+	,@FileName varchar(300) = NULL
+	,@FileExtension varchar(10) = NULL
+	,@FileType varchar(255) = NULL
+	,@FileContent varbinary(max) 
+	,@CreatedOrModifiedBy int = 0
+AS
+BEGIN
+	BEGIN TRY
+		---SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
+		SET NOCOUNT ON
+		DECLARE @ID INT
+
+		IF(NOT EXISTS (SELECT 1 FROM [dbo].SubmissionResume WHERE ResumeID = @ResumeID))
+			BEGIN
+				INSERT INTO [dbo].SubmissionResume 
+				(					
+					CandidateID,
+					[FileName],
+					FileExtension,
+					FileType,
+					FileContent,
+					CreatedBy,
+					CreatedDate,
+					ModifiedBy,
+					ModifiedDate
+				)
+				VALUES
+				(
+					@CandidateID,
+					Replace(@FileName,',',''),
+					@FileExtension,
+					@FileType,
+					@FileContent,
+					@CreatedOrModifiedBy,
+					GETDATE(),
+					@CreatedOrModifiedBy,
+					GETDATE()						
+				)
+
+				SELECT @ID = IDENT_CURRENT('SubmissionResume')
+			END
+		ELSE
+			BEGIN
+				UPDATE [dbo].SubmissionResume
+					SET CandidateID = @CandidateID,
+						[FileName] = Replace(@FileName,',',''),
+						FileExtension = @FileExtension,
+						FileType = @FileType,
+						FileContent = @FileContent,						
+						ModifiedBy = @CreatedOrModifiedBy,
+						ModifiedDate = GETDATE()						
+					WHERE ResumeID = @ResumeID
+				SET @ID = @ResumeID
+			END
+
+		SELECT @ID
+
+		SET NOCOUNT OFF
+	END TRY
+	BEGIN CATCH
+		EXEC uspErrorHandling
+	END CATCH;
+END
+
+GO
+

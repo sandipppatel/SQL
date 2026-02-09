@@ -1,0 +1,7 @@
+CREATE FULLTEXT CATALOG [CommunityCatalog]
+    WITH ACCENT_SENSITIVITY = ON
+    AUTHORIZATION [dbo];
+
+
+GO
+

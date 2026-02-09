@@ -1,0 +1,11 @@
+CREATE TABLE [dbo].[WebsiteURL] (
+    [URLID]     INT              IDENTITY (1, 1) NOT NULL,
+    [URLName]   VARCHAR (250)    NOT NULL,
+    [CompanyID] TINYINT          CONSTRAINT [DF_WebsiteURL_CompanyMaster] DEFAULT ((1)) NOT NULL,
+    [LinkID]    UNIQUEIDENTIFIER NULL,
+    CONSTRAINT [PK_WebsiteURL] PRIMARY KEY CLUSTERED ([URLID] ASC) WITH (FILLFACTOR = 90)
+);
+
+
+GO
+

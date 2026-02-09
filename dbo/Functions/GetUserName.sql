@@ -1,0 +1,14 @@
+CREATE FUNCTION [dbo].[GetUserName]
+(
+	@ID INT
+)
+RETURNS VARCHAR(25)
+AS
+BEGIN
+	DECLARE @VALUE VARCHAR(25)
+	SELECT @VALUE = DisplayUserName From [UserMaster] WITH(NOLOCK) WHERE [Userid] = @ID
+	RETURN ISNULL(@VALUE, '')
+END
+
+GO
+

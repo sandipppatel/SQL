@@ -1,0 +1,7 @@
+CREATE FULLTEXT CATALOG [RequirementMasterCatalog]
+    WITH ACCENT_SENSITIVITY = OFF
+    AUTHORIZATION [dbo];
+
+
+GO
+

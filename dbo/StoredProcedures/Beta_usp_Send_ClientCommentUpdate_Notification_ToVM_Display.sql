@@ -1,0 +1,282 @@
+CREATE PROCEDURE [dbo].[Beta_usp_Send_ClientCommentUpdate_Notification_ToVM_Display]
+-- =============================================
+-- Author:	 Haresh Kyada
+-- Create date: 25/01/2022
+-- Description: send Client comment update email to Client contact person on requirement level
+-- EXEC Beta_usp_Send_ClientCommentUpdate_Notification_ToVM_Display 1,1081,10952099
+-- =============================================
+@CompanyID TINYINT = 0
+,@UserID INT = 0
+,@SelectionID int=0
+AS
+	BEGIN
+		BEGIN TRY
+			SET NOCOUNT ON;
+
+			Declare @RoleID INT = 0
+			 ,@FromEmail VARCHAR(50) = NULL
+			 ,@Subject VARCHAR(500) ='Rangam: On-boarding Status Update'
+			 ,@EID INT=0
+
+			DECLARE @FromEmailID INT=0
+				,@Ext VARCHAR(5)=NULL
+				,@CurrentUserEmail VARCHAR(255)=NULL
+				,@CurrentUserName VARCHAR(50)=''
+				,@LoginUserEmail VARCHAR(50)=''
+				,@UserCellNo VARCHAR(20)=NULL
+				,@UserWorkNo VARCHAR(20)=NULL
+		
+
+
+
+			 --Email body
+             DECLARE @EmailBody VARCHAR(MAX)= NULL;
+             
+			 SELECT @EmailBody = ViewContent
+             FROM ViewMaster WITH (NOLOCK)
+             WHERE ViewPath = '/Views/MailTemplate/ClientCommentUpdateNotification.cshtml'
+             AND CompanyID = @CompanyID;
+             
+			              
+			 DECLARE @TblSend AS TABLE(RowNum INT
+				,CandidateName VARCHAR(100)
+				,RequirementCode VARCHAR(150)
+				,RequirementID INT
+				,AccountManagerID INT
+				,AccountManagerEmail VARCHAR(255)
+				,Comment VARCHAR(MAX)
+				,ClientContactName VARCHAR(100)
+				,ClientContactEmail VARCHAR(255)
+				,OfferAcceptedID INT
+				,ClientContactTxnID INT
+				,DocumentComplete VARCHAR(30)
+				,CriminalComplete VARCHAR(30)
+				,DrugTestComplete VARCHAR(30)
+				,EmploymentComplete VARCHAR(30)
+				,EducationComplete VARCHAR(30))
+
+
+			 INSERT INTO @TblSend(RowNum
+				,CandidateName
+				,RequirementCode
+				,RequirementID 
+				,AccountManagerID
+				,AccountManagerEmail
+				,Comment
+				,ClientContactName
+				,ClientContactEmail
+				,OfferAcceptedID
+				,ClientContactTxnID
+				,DocumentComplete
+				,CriminalComplete
+				,DrugTestComplete
+				,EmploymentComplete
+				,EducationComplete
+				 )
+             SELECT ROW_NUMBER() OVER (
+					ORDER BY S.SelectionID
+					) AS RecordNo
+				,CM.FirstName + ' ' + ISNULL(CM.LastName, '') AS 'CandidateName'
+				,RM.RequirementCode
+				,RM.RequirementID 
+				,isnull(AMuser.UserID, 0) AS AMuserID
+				,AMEmail=CONCAT(AMuser.useremail,';',SDMUser.useremail)
+				,Comment =(SELECT top 1 ClientComments
+                               FROM OfferAcceptedClientCommentTxn oct WITH(NOLOCK) 
+							   where Oct.OfferAcceptedID = Oam.OfferAcceptedID --AND oct.CreatedDate>=ISNULL(sends.SendDate,oct.CreatedDate)
+								ORDER BY oct.CreatedDate DESC)
+				,CCT.ClientContactName
+				,CCT.Email				
+				,OAT.OfferAcceptedID
+				,CCT.ClientContactTxnID
+				,DocumentComplete=CASE WHEN IsDocumentComplete=1 THen 'Complete' 
+					WHEN IsDocumentComplete=0 THEN 'In-Process'
+					WHEN IsDocumentComplete=2 THEN 'Candidate Unresponsive'
+					WHEN IsDocumentComplete=3 THEN 'Fail'
+					WHEN IsDocumentComplete=4 THEN 'N/A'
+					 END
+				,CriminalComplete=CASE WHEN IsCriminalComplete=1 THen 'Complete' 
+					WHEN IsCriminalComplete=0 THEN 'In-Process'
+					WHEN IsCriminalComplete=2 THEN 'Candidate Unresponsive'
+					WHEN IsCriminalComplete=3 THEN 'Fail'
+					WHEN IsCriminalComplete=4 THEN 'N/A'
+					END
+				,DrugTestComplete=CASE WHEN IsDrugTestComplete=1 THen 'Complete'
+					WHEN IsDrugTestComplete=0 THEN 'In-Process'
+					WHEN IsDrugTestComplete=2 THEN 'Candidate Unresponsive'
+					WHEN IsDrugTestComplete=3 THEN 'Fail'
+					WHEN IsDrugTestComplete=4 THEN 'N/A'
+					END
+				,EmploymentComplete=CASE WHEN IsEmploymentComplete=1 THen 'Complete'
+					WHEN IsEmploymentComplete=0 THEN 'In-Process'
+					WHEN IsEmploymentComplete=2 THEN 'Candidate Unresponsive'
+					WHEN IsEmploymentComplete=3 THEN 'Fail'
+					WHEN IsEmploymentComplete=4 THEN 'N/A'
+					END
+				,EducationComplete=CASE WHEN IsEducationComplete=1 THen 'Complete'
+					WHEN IsEducationComplete=0 THEN 'In-Process'
+					WHEN IsEducationComplete=2 THEN 'Candidate Unresponsive'
+					WHEN IsEducationComplete=3 THEN 'Fail'
+					WHEN IsEducationComplete=4 THEN 'N/A'
+					END
+			FROM Selection S WITH(NOLOCK)
+			INNER JOIN SingleSelection SS WITH(NOLOCK) ON S.SelectionID = SS.SelectionID
+			INNER JOIN CandidateMaster CM WITH(NOLOCK) ON CM.CandidateID = S.CandidateID
+			INNER JOIN RequirementMaster RM WITH(NOLOCK) ON S.RequirementID = RM.RequirementID
+			
+			INNER JOIN ClientMaster CL WITH(NOLOCK) ON RM.ClientID = CL.ClientID
+			INNER JOIN RequirementVMSManager RVM WITH (NOLOCK) ON RVM.RequirementID = RM.RequirementID
+			INNER JOIN ClientContactTxn CCT WITH (NOLOCK) ON CCT.ClientContactTxnID = RVM.ClientContactTxnID
+			
+			LEFT OUTER JOIN RequirementUserTxn RU WITH(NOLOCK) ON RU.RequirementID = RM.RequirementID
+			LEFT OUTER JOIN UserMaster AMuser WITH(NOLOCK) ON AMuser.UserID = RU.AccountManager
+			LEFT OUTER JOIN UserMaster SDMUser WITH(NOLOCK) ON SDMUser.UserID = RU.SDMID
+						
+			INNER JOIN MultipleSelection MS WITH(NOLOCK) ON MS.SelectionID = S.SelectionID
+			INNER JOIN OfferAcceptedTXN OAT WITH(NOLOCK) ON OAT.MultipleSelectionID = MS.MultipleSelectionID
+			INNER JOIN OfferAcceptedMaster OAM WITH(NOLOCK) ON OAM.OfferAcceptedID = OAT.OfferAcceptedID
+			INNER JOIN HiringStatusMaster HSM WITH(NOLOCK) ON HSM.HiringStatusID = OAM.HiringStatusID			
+			INNER JOIN OfferAcceptedClientUpdateTxn cupdate WITH(NOLOCK) ON cupdate.OfferAcceptedID = OAT.OfferAcceptedID
+			WHERE S.SelectionID=@SelectionID 
+				AND SS.ActionID = 7
+				AND MS.ActionTaken = 7
+				AND RM.ClientID<>110
+				AND HSM.HiringStatusID=1
+				AND LEN(CCT.Email)>0
+				AND (RVM.IsSendRegularUpdatesToVms=1 OR (ISNULL(RVM.IsSendRegularUpdatesToVms,0)=0 AND CCT.IsEmailSubscribe=1))
+			
+			
+			
+
+			DECLARE @ClientContactTxnID INT=0
+				,@tableHTML nvarchar(max)
+				,@Table NVARCHAR(MAX) = ''
+				,@EmailBodyNew VARCHAR(MAX) = ''
+				,@RequirementID INT=0
+				,@ClientContactName VARCHAR(100) = NULL
+				,@ClientContactEmail VARCHAR(255) = NULL
+				,@AccountManagerEmail VARCHAR(1000) = NULL
+				,@OfferAcceptedID INT=0
+				,@AccountManagerID INT=0
+			
+			SET @EmailBodyNew=@EmailBody
+			
+			SELECT @ClientContactTxnID=ClientContactTxnID
+				,@ClientContactName=ClientContactName
+				,@ClientContactEmail=ClientContactEmail
+				,@OfferAcceptedID=OfferAcceptedID
+				,@EmailBodyNew=@EmailBody
+				,@Subject=CandidateName +' - Onboarding Status'
+				,@RequirementID=RequirementID
+				,@AccountManagerID=AccountManagerID
+			FROM @TblSend 
+			
+			SELECT @Ext=Extension
+				,@FromEmailID=FM.FromEmailID
+				,@CurrentUserEmail=FM.Email
+				,@CurrentUserName=UM.DisplayUserName 
+				,@LoginUserEmail=um.UserEmail
+				,@UserCellNo=um.CellPhone
+				,@UserWorkNo=um.WorkPhone
+			FROM UserMaster UM WITH(NOLOCK)
+			INNER JOIN UserCompanyTxn uct WITH(NOLOCK)
+				ON uct.UserID=um.UserID 
+			INNER JOIN FromEmailMaster FM WITH(NOLOCK)
+				ON uct.FromEmailID=FM.FromEmailID AND FM.IsActive=1				
+			 WHERE UM.UserID=@AccountManagerID 
+				AND uct.ClientAccountTypeID=1 
+				AND uct.CompanyID=@CompanyID
+
+
+			
+
+			SELECT @AccountManagerEmail=STUFF((
+                       SELECT ';'+AccountManagerEmail
+                       FROM @TblSend 
+						ORDER BY ClientContactTxnID DESC
+                       FOR XML PATH('')
+                        ), 1, 1, '')
+			
+
+			DECLARE @qs VARCHAR(500)=NULL,@encoded VARCHAR(500)=NULL,@ActionName VARCHAR(500)=NULL
+			DECLARE @SiteUrl VARCHAR(500),@UnsubscribeUrl varchar(500)
+
+
+			SELECT @SiteUrl=KeyValue FROM AppConfig WITH(NOLOCK) WHERE CompanyID=@CompanyID AND KeyText='SiteURL'
+			SET @ActionName = '/Acknowledge/UnsubscribeVendorForUpdates?sp=';	
+
+			IF (@ClientContactTxnID IS NOT NULL AND @ClientContactTxnID>0)
+				BEGIN
+					SET @qs = 'cID='+ LTRIM(RTRIM(STR(@ClientContactTxnID)))
+				END
+			IF(@RequirementID IS NOT NULL AND @RequirementID > 0)
+				BEGIN
+					SET @qs = @qs+'&rID='+ LTRIM(RTRIM(STR(@RequirementID)))
+				END
+
+			--SET @encoded=dbo.UrlEncode([dbo].[Encrypt](@qs,'rangam','sarkar', 'SHA1', 2,'OFRna73m*aze01xY',256))
+			--SET @encoded=[dbo].[AESEncrypt](@qs)
+			SET @encoded=dbo.UrlEncode([dbo].[AESEncrypt](@qs))
+			SET @UnsubscribeUrl=@SiteUrl+@ActionName+@encoded
+
+
+
+			SELECT @Table = @Table +'<tr style="background-color: #ffffff;">' +
+				'<td style="text-align: left;font-size: 12px;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf;">'+ CandidateName + '</td>' +				
+				'<td style="text-align: left;font-size: 12px;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf; ">'+ DocumentComplete+ '</td>' +
+				'<td style="text-align: left;font-size: 12px;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf; ">'+ CriminalComplete + '</td>' +
+				'<td style="text-align: left;font-size: 12px;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf; ">'+ DrugTestComplete + '</td>' +
+				'<td style="text-align: left;font-size: 12px;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf; ">'+ EmploymentComplete + '</td>' +
+				'<td style="text-align: left;font-size: 12px;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf; ">'+ EducationComplete + '</td>' +
+				+'</tr><tr style="background-color: #ffffff;"><td colspan="6" style="text-align: left;font-size: 12px;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf; ">'+ Comment + '</td></tr>' 						
+				
+			FROM @TblSend WHERE  ClientContactTxnID=@ClientContactTxnID
+					
+			SET @tableHTML =N'<table border="1" align="center" cellpadding="2" cellspacing="0" style="width:100%;font-family:arial,helvetica,sans-serif;text-align:center;" >' +
+				N'<tr style ="font-size: 14px;font-weight: normal;background: #b9c9fe;">
+				<th style="font-size: 12px;background-color: #C5C6C6;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf;text-align: left;">Candidate Name</th>
+				<th style="font-size: 12px;background-color: #C5C6C6;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf;text-align: left;">Document</th>
+				<th style="font-size: 12px;background-color: #C5C6C6;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf;text-align: left;">Criminal </th>
+				<th style="font-size: 12px;background-color: #C5C6C6;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf;text-align: left;">Drug Test </th>
+				<th style="font-size: 12px;background-color: #C5C6C6;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf;text-align: left;">Employment</th>
+				<th style="font-size: 12px;background-color: #C5C6C6;border-width: 1px;padding: 8px;border-style: solid;border-color: #dfdfdf;text-align: left;">Education </th>						
+				</tr>' + @Table +	N'</table>'
+					
+			SET @EmailBodyNew=REPLACE(@EmailBodyNew,'#VMSName#',ISNULL(@ClientContactName,''))
+			SET @EmailBodyNew=REPLACE(@EmailBodyNew,'#DayName#',DATENAME(WEEKDAY, GETDATE()))
+			SET @EmailBodyNew=REPLACE(@EmailBodyNew,'#RecordList#',ISNULL(@tableHTML,''))
+			
+			SET @EmailBodyNew=REPLACE(@EmailBodyNew,'#ExtNo#','Ext:'+ ISNULL(@Ext,''))
+			SET @EmailBodyNew=REPLACE(@EmailBodyNew,'#UserEmail#',ISNULL(@CurrentUserEmail,''))
+			SET @EmailBodyNew=REPLACE(@EmailBodyNew,'#UserName#',ISNULL(@CurrentUserName,''))
+			SET @EmailBodyNew=REPLACE(@EmailBodyNew,'#Unsubscribe#',ISNULL(@UnsubscribeUrl,''))
+			--select @EmailBodyNew
+			--SELECT @EmailBodyNew as html,@AccountManagerEmail as AccountManagerEmail,@ClientContactName as ClientContactName,@ClientContactEmail as ClientContactEmail
+
+			SELECT FromEmailID = @FromEmailID,
+				EmailTo = @ClientContactEmail,
+				EmailSubject = @Subject,
+				EmailBody = @EmailBodyNew,
+				EmailSentTypeID = 4,
+				CandidateID = NULL,
+				RequirementID = NULL,
+				UserID = @AccountManagerID,
+				CCTo=@AccountManagerEmail,
+				BCCTo=NULL,
+				EmailReceiveFromSvcID = 0,
+				EmailStatusID = 0,
+				IsInstantMail = 0,
+				CompanyID = @CompanyID,
+				OfferAcceptedID=@OfferAcceptedID
+				,FromEmail=@CurrentUserEmail;
+					
+
+             SET NOCOUNT OFF;
+         END TRY
+         BEGIN CATCH
+             EXEC uspErrorHandling;
+         END CATCH;
+     END;
+
+GO
+

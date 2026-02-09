@@ -1,0 +1,7 @@
+CREATE FULLTEXT CATALOG [VeteranUserMasterCatalog]
+    WITH ACCENT_SENSITIVITY = OFF
+    AUTHORIZATION [dbo];
+
+
+GO
+

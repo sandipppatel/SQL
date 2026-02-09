@@ -1,0 +1,25 @@
+
+CREATE PROCEDURE [Usp_SC_GetAll_TenantTemplateType]
+-- =============================================
+-- Author:		Suchit Khunt
+-- Create date: 23-07-2021
+-- EXEC Usp_SC_GetAll_TenantTemplateType
+-- =============================================
+@TenantMasterId AS INT = 0
+AS
+BEGIN
+SET NOCOUNT ON;
+	BEGIN TRY
+ 
+SELECT [TenantTemplateTypeId]
+      ,[TypeName]
+  FROM [dbo].[TenantTemplateType] WITH(NOLOCK) 
+	END TRY
+	BEGIN CATCH 
+	    EXEC uspErrorHandling;
+	END CATCH;
+SET NOCOUNT OFF;
+END
+
+GO
+

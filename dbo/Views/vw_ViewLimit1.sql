@@ -1,0 +1,8 @@
+CREATE VIEW [dbo].[vw_ViewLimit1]
+AS
+SELECT TOP 100 PERCENT *
+FROM FromEmailMaster
+ORDER BY FromEmailID DESC
+
+GO
+

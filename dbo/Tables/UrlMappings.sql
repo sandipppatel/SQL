@@ -1,0 +1,11 @@
+CREATE TABLE [dbo].[UrlMappings] (
+    [Id]          INT            IDENTITY (1, 1) NOT NULL,
+    [ShortCode]   VARCHAR (10)   NOT NULL,
+    [OriginalUrl] VARCHAR (2048) NOT NULL,
+    CONSTRAINT [PK__UrlMappi__3214EC0718F70944] PRIMARY KEY CLUSTERED ([Id] ASC),
+    CONSTRAINT [UQ__UrlMappi__76E6BB8233AF73E5] UNIQUE NONCLUSTERED ([ShortCode] ASC)
+);
+
+
+GO
+

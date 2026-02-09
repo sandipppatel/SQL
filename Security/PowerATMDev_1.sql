@@ -1,0 +1,5 @@
+CREATE USER [PowerATMDev] FOR LOGIN [PowerATMDev];
+
+
+GO
+

@@ -1,0 +1,36 @@
+
+CREATE PROCEDURE [dbo].[Beta_Usp_SPBoard_GetSubmissionCount]             
+ /*            
+ Author  : Haresh Kyada.            
+ Created On : 12/05/2025 
+ */            
+ @StartDate DATETIME = NULL            
+ ,@EndDate DATETIME = NULL            
+ ,@CompanyID INT = 0            
+ ,@udtAllREQparam [dbo].[AllRequirementIDsType] READONLY            
+AS            
+BEGIN            
+ BEGIN TRY            
+  SET NOCOUNT ON;            
+               
+  CREATE TABLE #AllReqIDs(RequirementID INT);            
+  INSERT INTO #AllReqIDs SELECT RequirementID FROM @udtAllREQparam OPTION(RECOMPILE);            
+            
+  CREATE NONCLUSTERED INDEX [IX_#TempAllReqIDs] ON #AllReqIDs ([RequirementID]);            
+            
+   SELECT Submission=count(0)         
+   FROM [dbo].[VW_Submission] V  WITH(NOLOCK)          
+   INNER JOIN #AllReqIDs CAR WITH(NOLOCK) ON CAR.RequirementID = V.RequirementID           
+    WHERE CAST(v.ActionTakenDate AS DATE ) BETWEEN CAST(@StartDate as date) AND CAST(@EndDate  as DATE)        
+      AND Statusid not in (5,7,8,10,12,13,14,15) -- CABID:10493 and CABID:10533      
+	 and V.SubmissionStatus = 2               
+              DROP Table #AllReqIDs  
+ SET NOCOUNT OFF            
+ END TRY            
+ BEGIN CATCH            
+  EXEC uspErrorHandling            
+ END CATCH;            
+END
+
+GO
+

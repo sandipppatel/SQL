@@ -1,0 +1,7 @@
+CREATE FULLTEXT CATALOG [FT_Catalog_JobCollection]
+    WITH ACCENT_SENSITIVITY = ON
+    AUTHORIZATION [dbo];
+
+
+GO
+

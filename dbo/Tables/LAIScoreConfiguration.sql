@@ -1,0 +1,40 @@
+CREATE TABLE [dbo].[LAIScoreConfiguration] (
+    [LAIScoreConfigurationID]            INT              IDENTITY (1, 1) NOT NULL,
+    [AutismPrevalence]                   DECIMAL (5, 2)   NULL,
+    [AutismPrevalencePercentile]         DECIMAL (5, 2)   NULL,
+    [UniversityWithDisability]           DECIMAL (5, 2)   NULL,
+    [UniversityWithDisabilityPercentile] DECIMAL (5, 2)   NULL,
+    [SpecialitySchools]                  DECIMAL (5, 2)   NULL,
+    [SpecialitySchoolsPercentile]        DECIMAL (5, 2)   NULL,
+    [SupportAgencies]                    DECIMAL (5, 2)   NULL,
+    [SupportAgenciesPercentile]          DECIMAL (5, 2)   NULL,
+    [ExistingHiringPrograms]             DECIMAL (5, 2)   NULL,
+    [ExistingHiringProgramsPercentile]   DECIMAL (5, 2)   NULL,
+    [CESPState]                          DECIMAL (5, 2)   NULL,
+    [CESPStatePercentile]                DECIMAL (5, 2)   NULL,
+    [CARFCityState]                      DECIMAL (5, 2)   NULL,
+    [CARFCityStatePercentile]            DECIMAL (5, 2)   NULL,
+    [APSEChapterState]                   DECIMAL (5, 2)   NULL,
+    [APSEChapterStatePercentile]         DECIMAL (5, 2)   NULL,
+    [DisabilityInAffiliate]              DECIMAL (5, 2)   NULL,
+    [DisabilityInAffiliatePercentile]    DECIMAL (5, 2)   NULL,
+    [ManualScoring]                      DECIMAL (5, 2)   NULL,
+    [ManualScoringPercentile]            DECIMAL (5, 2)   NULL,
+    [StateScore]                         DECIMAL (5, 2)   NULL,
+    [CityScore]                          DECIMAL (5, 2)   NULL,
+    [OverAllWeightSectionA]              DECIMAL (5, 2)   NULL,
+    [OverAllWeightSectionB]              DECIMAL (5, 2)   NULL,
+    [CreatedDate]                        DATETIME         NULL,
+    [CreatedBy]                          INT              NULL,
+    [ModifiedDate]                       DATETIME         NULL,
+    [ModifiedBy]                         INT              NULL,
+    [IsActive]                           BIT              NULL,
+    [Comment]                            VARCHAR (500)    NULL,
+    [IsCheckpoint]                       BIT              NULL,
+    [LinkID]                             UNIQUEIDENTIFIER NULL,
+    CONSTRAINT [PK_LAIScoreConfiguration] PRIMARY KEY CLUSTERED ([LAIScoreConfigurationID] ASC) WITH (FILLFACTOR = 90)
+);
+
+
+GO
+

@@ -1,0 +1,67 @@
+
+
+
+CREATE PROCEDURE [usp_IU_HealthInsuranceMaster]
+--================================================
+--	Author		: SANDIP PATEL	 
+--	Created On	: 28/3/2017
+--	Description	: [Usp_IU_HealthInsuranceMaster]
+--	Parameters	: EXEC Usp_IU_HealthInsuranceMaster 0, AETNA, 1078			
+--================================================
+	@HealthInsuranceID int = 0
+	,@HealthInsuranceName varchar(1000) = ''   
+	,@CreatedOrModifiedBy INT = 0
+AS
+BEGIN
+	BEGIN TRY
+		---SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
+		SET NOCOUNT ON
+		DECLARE @ID INT
+		
+		IF (@HealthInsuranceName  IS NOT NULL and @HealthInsuranceName <> '')
+				BEGIN
+				IF (@HealthInsuranceID = 0 or NOT EXISTS (SELECT 1 
+															FROM HealthInsuranceMaster 
+														WHERE HealthInsuranceID = @HealthInsuranceID))
+						BEGIN
+							INSERT INTO [dbo].[HealthInsuranceMaster]
+									  (
+									  [HealthInsuranceName]
+									  ,[CreatedBy]
+									  ,[CreatedDate]
+									  ,[ModifiedBy]
+									  ,[ModifiedDate]
+									  )
+								 VALUES
+									  (
+										@HealthInsuranceName
+										,@CreatedOrModifiedBy
+										,GETDATE()
+										,NULL
+										,GETDATE())
+
+							SET @ID = IDENT_CURRENT('HealthInsuranceMaster')	
+						END	
+					ELSE
+						BEGIN				
+							UPDATE [dbo].HealthInsuranceMaster 
+								SET	
+									[HealthInsuranceName]  =   @HealthInsuranceName
+									,[ModifiedBy]		    =   @CreatedOrModifiedBy
+									,[ModifiedDate]	    =   GETDATE()
+								WHERE [HealthInsuranceID] = @HealthInsuranceID
+
+							SET @ID = @HealthInsuranceID
+						END					
+				END
+	SELECT @ID;							
+SET NOCOUNT OFF
+	END TRY
+	BEGIN CATCH
+		EXEC uspErrorHandling
+		SELECT 0;
+	END CATCH;
+END
+
+GO
+

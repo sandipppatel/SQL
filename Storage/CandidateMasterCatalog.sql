@@ -1,0 +1,7 @@
+CREATE FULLTEXT CATALOG [CandidateMasterCatalog]
+    WITH ACCENT_SENSITIVITY = ON
+    AUTHORIZATION [dbo];
+
+
+GO
+

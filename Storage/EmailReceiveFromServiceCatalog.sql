@@ -1,0 +1,7 @@
+CREATE FULLTEXT CATALOG [EmailReceiveFromServiceCatalog]
+    WITH ACCENT_SENSITIVITY = OFF
+    AUTHORIZATION [dbo];
+
+
+GO
+

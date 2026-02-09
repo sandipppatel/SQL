@@ -1,0 +1,11 @@
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\bin\Debug\DatabaseProjectTalentArborStaging.dacpac
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\obj\Debug\DatabaseProjectTalentArborStaging.GeneratedMSBuildEditorConfig.editorconfig
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\obj\Debug\Model.xml
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\obj\Debug\refactor.xml
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\obj\Debug\postdeploy.sql
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\obj\Debug\predeploy.sql
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\obj\Debug\DatabaseProjectTalentArborStaging.dll
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\obj\Debug\DatabaseProjectTalentArborStaging.pdb
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\bin\Debug\DatabaseProjectTalentArborStaging.deps.json
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\bin\Debug\DatabaseProjectTalentArborStaging.dll
+d:\DatabaseRepository\Staging\DatabaseProjectTalentArborStaging\bin\Debug\DatabaseProjectTalentArborStaging.pdb

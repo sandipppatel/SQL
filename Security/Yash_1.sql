@@ -1,0 +1,5 @@
+CREATE USER [Yash] FOR LOGIN [Yash];
+
+
+GO
+
